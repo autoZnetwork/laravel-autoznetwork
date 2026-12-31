@@ -1,0 +1,74 @@
+{
+    "name": "autoznetwork/laravel-autoznetwork",
+    "description": "Laravel integration for the autoZnetwork PHP SDK: service provider, config, facade and per-user OAuth tokens",
+    "type": "library",
+    "homepage": "https://github.com/autoznetwork/laravel-autoznetwork",
+    "license": "MIT",
+    "keywords": ["autoznetwork", "laravel", "sdk", "oauth"],
+    "authors": [
+        {
+            "name": "collinped",
+            "email": "collin@autoznetwork.com"
+        },
+        {
+            "name": "Chris O'Brien",
+            "email": "support@autoznetwork.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/autoznetwork/autoznetwork-php-sdk.git"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "autoznetwork/autoznetwork-php-sdk": "^2.0",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.19",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "pestphp/pest": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Autoznetwork\\AutozNetwork\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Autoznetwork\\AutozNetwork\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Autoznetwork\\AutozNetwork\\Laravel\\AutozNetworkServiceProvider"
+            ],
+            "aliases": {
+                "AutozNetwork": "Autoznetwork\\AutozNetwork\\Laravel\\Facades\\AutozNetwork"
+            }
+        }
+    },
+    "scripts": {
+        "test": [
+            "./vendor/bin/pest"
+        ],
+        "lint": [
+            "./vendor/bin/pint --test"
+        ],
+        "fix-code": [
+            "./vendor/bin/pint"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}
